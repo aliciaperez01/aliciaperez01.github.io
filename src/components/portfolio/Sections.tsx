@@ -280,7 +280,8 @@ export function Projects({ n = 3, mobile = false }: { n?: number; mobile?: boole
                       <span className="fv-pmeta">{p.status}</span>
                     )}
                   </div>
-                  <h3 className="fv-ptitle">{p.name}</h3>
+                  {/* FlowFix: «Fix» en violeta, como en su logotipo */}
+                  <h3 className="fv-ptitle">{p.theme === "flow" ? <>Flow<span className="fv-ptitle-fix">Fix</span></> : p.name}</h3>
                   <p className="fv-pmeta mt-2">{p.kind}</p>
                   {/* «Leer más» despliega la propia tarjeta: resumen completo, Mi papel y todas las tecnologías */}
                   <p className={`fv-psum${openP === i || !more ? " is-open" : ""}`}>{p.summary}</p>

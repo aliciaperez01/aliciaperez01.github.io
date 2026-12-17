@@ -849,9 +849,11 @@ html[data-fv-paused] .fv-cursor { animation: none; }   /* el botón de pausa tam
 .fv-pcard.t-loopstock{ --p-bg: #16202a; --p-ink: #e8f1ee; --p-muted: #b9c8c2; --p-accent: #2fb38a;
   --p-title: var(--font-sans, system-ui), sans-serif; --p-title-tt: uppercase; --p-title-ls: 0.12em; --p-tag-r: 4px; }
 .fv-pcard.t-overlook{ --p-bg: #121A17; --p-ink: #EDEFEA; --p-muted: #b8bca0; --p-accent: #E0A548; }
-.fv-pcard.t-flow{ --p-bg: #1B2225; --p-ink: #F4FAFF; --p-muted: #DEE7E7; --p-accent: #B7ADCF; }   /* paleta de Flow en modo oscuro */
-.fv-flow-mark { font-family: var(--font-sans, inherit); font-weight: 300; font-size: clamp(56px, 7vw, 96px); letter-spacing: 0.18em; color: #B7ADCF; opacity: .9; }
-.fv-pcard.t-flow .fv-pshot { background: radial-gradient(90% 80% at 30% 20%, color-mix(in srgb, #B7ADCF 18%, transparent), transparent 70%), #1B2225; }
+/* FlowFix en modo oscuro: violeta del wordmark (#B3A4F7); el borde de luz lo toma del acento */
+.fv-pcard.t-flow{ --p-bg: #1B2225; --p-ink: #F4FAFF; --p-muted: #C9C2EE; --p-accent: #B3A4F7; }
+.fv-ptitle-fix { color: #B3A4F7; }
+.fv-flow-mark { font-family: var(--font-sans, inherit); font-weight: 300; font-size: clamp(56px, 7vw, 96px); letter-spacing: 0.18em; color: #B3A4F7; opacity: .9; }
+.fv-pcard.t-flow .fv-pshot { background: radial-gradient(90% 80% at 30% 20%, color-mix(in srgb, #B3A4F7 18%, transparent), transparent 70%), #1B2225; }
 .fv-pcard.t-altern{ --p-bg: #0E1411; --p-accent: var(--lima); }   /* conserva su grano (background-image de .is-dev) */
 .fv-pcard[class*="t-"] .fv-pbody { display: flex; flex-direction: column; }
 .fv-pmeta { margin: 0; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--p-muted); }
