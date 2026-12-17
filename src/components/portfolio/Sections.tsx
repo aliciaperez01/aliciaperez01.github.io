@@ -251,7 +251,7 @@ export function Projects({ n = 3, mobile = false }: { n?: number; mobile?: boole
         <ol id="lista-proyectos" ref={carRef} onScroll={mobile ? onCarScroll : undefined} className={mobile ? "fv-projects fv-car" : "fv-projects"} tabIndex={mobile ? 0 : undefined} aria-label={mobile ? "Proyectos, desliza en horizontal" : undefined}>
           {PROJECTS.map((p, i) => {
             const right = i % 2 === 0; // el primero en la parte opuesta al título
-            const dev = p.status === "En desarrollo"; // chip «En desarrollo» con cursor (Flow y ALTERN//LIFE)
+            const dev = p.status === "En desarrollo"; // chip «En desarrollo» con cursor (FlowFix y ALTERN//LIFE)
             const alt = p.theme === "altern"; // ALTERN//LIFE: tarjeta de noche con grano y su símbolo
             const cls = `fv-pcard t-${p.theme}${alt ? " is-dev" : ""}`;
             const more = !!p.role;   // «Leer más» solo si hay algo más que contar (Mi papel); si no, todo a la vista
@@ -265,7 +265,7 @@ export function Projects({ n = 3, mobile = false }: { n?: number; mobile?: boole
                   </div>
                 ) : (
                   <div className="fv-pshot" aria-hidden="true">
-                    {alt ? <span className="fv-alt-mark">||</span> : p.theme === "flow" ? <span className="fv-flow-mark">FLOW</span> : <span className="eyebrow">Captura próximamente</span>}
+                    {alt ? <span className="fv-alt-mark">||</span> : p.theme === "flow" ? <span className="fv-flow-mark">FLOWFIX</span> : <span className="eyebrow">Captura próximamente</span>}
                   </div>
                 )}
                 <div className="fv-pbody">

@@ -86,10 +86,10 @@ export const CREDENTIALS: { img: string; name: string; short: string; date: stri
 
 /** Aptitudes del CV. */
 export const SKILLS: { title: string; items: string[] }[] = [
-  { title: "Front-end", items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS", "Canvas 2D", "Diseño responsive", "Accesibilidad web"] },
-  { title: "Back-end", items: ["Node.js", "APIs REST", "Swagger", "Postman"] },
-  { title: "Datos", items: ["MongoDB", "Supabase"] },
-  { title: "Herramientas e IA", items: ["Git y GitHub", "Vite", "Figma", "Sistemas de diseño", "Modelos de lenguaje", "Agentes de IA"] },
+  { title: "Front-end", items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Canvas 2D", "Diseño responsive", "Accesibilidad web"] },
+  { title: "Back-end", items: ["Node.js", "APIs REST", "Autenticación y roles", "Validación con Zod", "Swagger", "Postman"] },
+  { title: "Datos", items: ["MongoDB", "Supabase", "PostgreSQL", "Seguridad por filas (RLS)", "Migraciones SQL"] },
+  { title: "Herramientas e IA", items: ["Git y GitHub", "GitHub Actions (CI)", "Vitest", "Playwright", "Docker", "Vercel", "Vite", "Figma", "Sistemas de diseño", "Modelos de lenguaje", "Agentes de IA"] },
   { title: "Personales", items: ["Atención al cliente", "Resolución de incidencias", "Trabajo en equipo", "Inglés C1", "Francés B1"] },
 ];
 
@@ -165,14 +165,15 @@ export const PROJECTS: Project[] = [
   },
   {
     // repositorio privado: sin enlace a código ni web todavía
-    name: "Flow",
+    name: "FlowFix",
     theme: "flow",
     kind: "Personal · SaaS de servicios técnicos",
     status: "En desarrollo",
     summary:
-      "Plataforma para gestionar servicios técnicos de campo: clientes, técnicos, órdenes de trabajo y su historial, con una vista para administración y otra para el técnico.",
-    role: "Proyecto propio de principio a fin: especificación, base de datos con seguridad por filas, autenticación por roles, identidad visual con modo oscuro, tests y flujo de trabajo con Issues, ramas, pull requests e integración continua.",
-    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind", "Vitest", "Playwright"],
+      "SaaS para empresas de servicios técnicos: clientes, técnicos con turnos, órdenes de trabajo, planificación, presupuestos con PDF y avisos, con una vista para administración y otra para el técnico en el móvil.",
+    role: "Proyecto propio de principio a fin: especificación, base de datos en PostgreSQL con seguridad por filas y reglas de negocio en la propia base, autenticación por roles con doble factor, identidad visual con modo oscuro, tests unitarios, de integración y E2E, auditoría de seguridad y despliegue en Vercel.",
+    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Playwright", "Vercel"],
+    shot: { src: `${import.meta.env.BASE_URL}proyectos/flowfix-panel-1200.webp`, alt: "FlowFix en modo oscuro: panel de administración con órdenes pendientes de asignar, programadas de la semana y gráfico de ganancias frente a completadas" },
   },
   {
     name: "ALTERN//LIFE",
