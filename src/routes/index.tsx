@@ -14,8 +14,8 @@ const SECTION_VIEWS: Record<SectionId, (p: { n: number; mobile: boolean }) => Re
   contacto: Contact,
 };
 
-const title = "Alicia Pérez — Desarrollo web · Creatividad digital";
-const description = "Portfolio de Alicia Pérez, desarrolladora web que conecta la lógica de programación con la creatividad y el diseño.";
+const title = "Alicia Pérez — Desarrolladora frontend junior · Sevilla";
+const description = "Portfolio de Alicia Pérez, desarrolladora frontend junior en Sevilla que conecta la lógica de programación con la creatividad y el diseño.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,6 +25,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Alicia Pérez" },
+      { property: "og:locale", content: "es_ES" },
       // vista previa al compartir (LinkedIn, WhatsApp…): nombre, flor y puesto, con la dirección completa
       // (algunos servicios no aceptan rutas relativas)
       { property: "og:url", content: "https://aliciaperez01.github.io/" },
@@ -35,6 +37,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: "https://aliciaperez01.github.io/og-alicia-perez.jpg" },
     ],
+    links: [{ rel: "canonical", href: "https://aliciaperez01.github.io/" }],
   }),
   component: Index,
 });
