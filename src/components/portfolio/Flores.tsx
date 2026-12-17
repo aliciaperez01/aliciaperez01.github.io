@@ -320,5 +320,10 @@ export function MicelioLayer() {
     });
   }, []);
 
-  return <canvas ref={cvRef} className="myc-cv" aria-hidden="true" />;
+  // contenedor: en pantallas táctiles recorta la franja del micelio al final del pie (sin espacio muerto debajo)
+  return (
+    <div className="myc-wrap" aria-hidden="true">
+      <canvas ref={cvRef} className="myc-cv" />
+    </div>
+  );
 }

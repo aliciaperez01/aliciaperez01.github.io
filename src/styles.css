@@ -346,6 +346,9 @@
 .myc-cv { position: fixed; inset: 0 0 auto 0; width: 100%; height: 100%; height: 100lvh; z-index: -1; pointer-events: none; display: block; }
 /* franja táctil (micelio.js): los planos de fondo y de cerca se desplazan con el scroll en el compositor; el
    desplazamiento por px de scroll lo fijan --myc-p0 (scroll 0) y --myc-p1 (scroll 100000 px) */
+/* franja táctil: el contenedor mide lo que el contenido (hasta el final del pie, lo fija micelio.js) y recorta los
+   planos que se desplazan, para que no alarguen la página por debajo del pie */
+.myc-wrap.is-band { position: absolute; left: 0; right: 0; top: 0; overflow: clip; pointer-events: none; z-index: -1; }
 @keyframes myc-par { from { transform: translate3d(0, var(--myc-p0, 0px), 0); } to { transform: translate3d(0, var(--myc-p1, 0px), 0); } }
 @supports (animation-timeline: scroll()) {
   .myc-cv.myc-par { animation: myc-par linear both; animation-timeline: scroll(root block); animation-range: 0px 100000px; }
@@ -835,8 +838,8 @@ html[data-fv-paused] .fv-cursor { animation: none; }   /* el botón de pausa tam
     background: linear-gradient(to bottom, color-mix(in srgb, var(--background) 92%, transparent) 40%, transparent); }
   /* zonas táctiles de al menos 44 px en los enlaces de texto */
   .fv-pcard a, #contacto ul a, header a[href="#inicio"] { min-height: 44px; display: inline-flex; align-items: center; }
-  /* el pie no queda tapado por la barra */
-  footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  /* la barra se esconde con el pie a la vista, así que el pie solo respeta la zona segura del móvil */
+  footer { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
 }
 
 /* ======================= Tarjetas de proyecto con el estilo de cada proyecto (tarjeta cartel) =======================

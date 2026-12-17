@@ -44,11 +44,12 @@ function Col({ title, children, fold = false, open = false }: { title: string; c
 export function MobileBar() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const hero = document.getElementById("inicio"), contact = document.getElementById("contacto");
+    const hero = document.getElementById("inicio"), contact = document.getElementById("contacto"), foot = document.querySelector("footer");
     if (!hero || !contact) return;
-    /* se esconde al bajar (para leer sin que tape el texto) y vuelve al subir, como la barra del navegador */
-    let inHero = true, inContact = false, down = false, lastY = scrollY;
-    const apply = () => setShow(!inHero && !inContact && !down);
+    /* se esconde al bajar (para leer sin que tape el texto) y vuelve al subir, como la barra del navegador.
+       Tampoco aparece en Contacto ni con el pie a la vista: así el pie no necesita reservar hueco para ella. */
+    let inHero = true, inContact = false, inFoot = false, down = false, lastY = scrollY;
+    const apply = () => setShow(!inHero && !inContact && !inFoot && !down);
     const io = new IntersectionObserver((es) => {
       for (const e of es) {
         if (e.target === hero) inHero = e.isIntersecting;
@@ -57,13 +58,16 @@ export function MobileBar() {
       apply();
     }, { threshold: 0, rootMargin: "0px 0px -35% 0px" });
     io.observe(hero); io.observe(contact);
+    // el pie va al final de la página: se vigila sin margen, en cuanto asoma por abajo
+    const ioFoot = new IntersectionObserver(([e]) => { inFoot = e.isIntersecting; apply(); });
+    if (foot) ioFoot.observe(foot);
     const onScroll = () => {
       const y = scrollY, d = y - lastY;
       if (Math.abs(d) < 12) return;   // ignora el rebote y los pequeños ajustes
       down = d > 0; lastY = y; apply();
     };
     addEventListener("scroll", onScroll, { passive: true });
-    return () => { io.disconnect(); removeEventListener("scroll", onScroll); };
+    return () => { io.disconnect(); ioFoot.disconnect(); removeEventListener("scroll", onScroll); };
   }, []);
   return (
     <nav aria-label="Accesos rápidos" className={`fv-mbar${show ? " is-on" : ""}`} aria-hidden={!show} inert={!show}>

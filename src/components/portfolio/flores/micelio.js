@@ -258,7 +258,10 @@ export class Micelio {
     else {
       // franja: 3 pantallas (una por encima y dos por debajo), recolocada al acercarse a uno de sus bordes
       // (margen 0,45 pantallas: los planos de fondo y de cerca se desplazan respecto a la página)
-      const docH = document.documentElement.scrollHeight, H = Math.min(docH, Math.round(vh * 3));
+      // alto del contenido hasta el final del pie (no scrollHeight: lo inflarían los propios lienzos de la franja)
+      const foot = document.querySelector("footer"), wrap = this.cv.parentNode;
+      const docH = Math.round(foot ? foot.getBoundingClientRect().bottom + sy : document.body.scrollHeight), H = Math.min(docH, Math.round(vh * 3));
+      if (wrap && wrap.classList && wrap.style.height !== docH + "px") { wrap.classList.add("is-band"); wrap.style.height = docH + "px"; }
       const edge = vh * 0.45, low = this.bandTop, high = this.bandTop + this.bandH;
       if (this.bandTop < 0 || this.bandH !== H || (sy < low + edge && low > 0) || (sy + vh > high - edge && high < docH)) {
         this.bandH = H; this.bandTop = Math.round(clamp(sy - vh, 0, Math.max(0, docH - H)));
