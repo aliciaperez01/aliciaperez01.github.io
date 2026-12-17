@@ -59,7 +59,7 @@ Trayectoria, barra inferior de accesos rápidos, índice de progreso en forma de
 | **Este portfolio** | Personal | Diseño, dirección visual y desarrollo frontend (React, TypeScript, Canvas) |
 | **Loopstock** | The Bridge, en pareja | Módulo de productos de la API REST, stock, dashboard y documentación Swagger |
 | **Overlook** | Proyecto final, en equipo | Dirección de diseño: identidad y sistema de diseño de las dos caras (Mirador y Bosque) |
-| **Flow** | Personal, en desarrollo | SaaS de servicios técnicos de principio a fin: especificación, base de datos, roles, identidad visual y tests (repositorio privado) |
+| **FlowFix** | Personal, en desarrollo | SaaS de servicios técnicos de principio a fin: especificación, PostgreSQL con seguridad por filas, roles con doble factor, identidad visual, tests en tres niveles, auditoría de seguridad y despliegue en Vercel (repositorio privado) |
 | **ALTERN//LIFE** | Proyecto creativo, en desarrollo | Narrativa y dirección visual de un videojuego |
 
 ---
