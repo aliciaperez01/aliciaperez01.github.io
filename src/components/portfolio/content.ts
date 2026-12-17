@@ -130,8 +130,8 @@ export const PROJECTS: Project[] = [
     kind: "Personal · Diseño y desarrollo frontend",
     status: "Terminado",
     summary:
-      "Portfolio diseñado y programado desde cero: flores, micelio y setas animados en canvas, modo oscuro con transición fluida, interruptor de tema ilustrado, versión móvil propia, formulario con Formspree y páginas legales.",
-    role: "Diseño y dirección visual míos; desarrollo en React y TypeScript: animación en canvas con control de rendimiento, cambio de tema con View Transitions, interacciones de cristal líquido, formulario validado y conectado a Formspree, rutas legales y accesibilidad (teclado, lectores de pantalla y movimiento reducido).",
+      "Portfolio diseñado y programado desde cero, con una identidad viva: flores, micelio y setas animados que acompañan la lectura.",
+    role: "Diseño y desarrollo míos en React y TypeScript: animación en canvas sin perder rendimiento, cambio de tema con View Transitions, versión móvil propia, formulario conectado a Formspree y accesibilidad (teclado, lectores de pantalla y movimiento reducido).",
     tags: ["React", "TypeScript", "Tailwind", "Canvas", "Accesibilidad", "Formspree"],
     repo: "https://github.com/aliciaperez01/aliciaperez01.github.io",   // repositorio renombrado para publicar en la raíz de GitHub Pages
     shot: { src: `${import.meta.env.BASE_URL}proyectos/portfolio-portada-1200.webp`, alt: "Este portfolio en modo oscuro: el nombre Alicia Pérez con la flor de marcas detrás y el puesto, desarrolladora frontend junior" },
